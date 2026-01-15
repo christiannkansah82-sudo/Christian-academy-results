@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Christian Academy Results Checker</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0a0a1a 0%, #1a0a2e 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            color: #fff;
+        }
+
+        @keyframes rainbow {
+            0% { filter: hue-rotate(0deg); }
+            100% { filter: hue-rotate(360deg); }
+        }
+
+        @keyframes glow {
+            0%, 100% { text-shadow: 0 0 20px rgba(255, 255, 255, 0.8), 0 0 40px rgba(255, 100, 255, 0.6), 0 0 60px rgba(100, 100, 255, 0.4); }
+            50% { text-shadow: 0 0 30px rgba(255, 255, 255, 1), 0 0 60px rgba(255, 100, 255, 0.8), 0 0 90px rgba(100, 100, 255, 0.6); }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        @keyframes borderGlow {
+            0%, 100% { box-shadow: 0 0 20px rgba(255, 0, 255, 0.5), 0 0 40px rgba(0, 255, 255, 0.3), inset 0 0 20px rgba(255, 255, 255, 0.1); }
+            50% { box-shadow: 0 0 40px rgba(255, 0, 255, 0.8), 0 0 80px rgba(0, 255, 255, 0.5), inset 0 0 30px rgba(255, 255, 255, 0.2); }
+        }
+
+        .background-animation {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .orb {
+            position: absolute;
+            border-radius: 50%;
+            animation: rainbow 10s linear infinite, float 6s ease-in-out infinite;
+            opacity: 0.3;
+            filter: blur(60px);
+        }
+
+        .orb1 {
+            width: 400px;
+            height: 400px;
+            background: linear-gradient(45deg, #ff00ff, #00ffff);
+            top: -100px;
+            left: -100px;
+            animation-delay: 0s;
+        }
+
+        .orb2 {
+            width: 300px;
+            height: 300px;
+            background: linear-gradient(135deg, #00ff00, #ffff00);
+            bottom: -50px;
+            right: -50px;
+            animation-delay: 2s;
+        }
+
+        .orb3 {
+            width: 350px;
+            height: 350px;
+            background: linear-gradient(225deg, #ff0000, #ff00ff);
+            top: 50%;
+            left: 50%;
+            animation-delay: 4s;
+        }
+
+        .container {
+            position: relative;
+            z-index: 1;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 60px;
+            padding-top: 40px;
+        }
+
+        .logo {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 30px;
+            background: linear-gradient(135deg, #ff00ff, #00ffff, #00ff00, #ffff00);
+            background-size: 400% 400%;
+            animation: rainbow 8s ease infinite;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
+            font-weight: bold;
+            box-shadow: 0 0 40px rgba(255, 255, 255, 0.4);
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            margin-bottom: 15px;
+            background: linear-gradient(90deg, #ff00ff, #00ffff, #00ff00, #ffff00, #ff00ff);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: rainbow 8s linear infinite, glow 2s ease-in-out infinite;
+            font-weight: 800;
+        }
+
+        .tagline {
+            font-size: 1.3rem;
+            color: #a0a0ff;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            font-size: 1rem;
+            color: #888;
+        }
+
+        .main-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            border-radius: 30px;
+            padding: 60px 50px;
+            margin-bottom: 40px;
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            animation: borderGlow 3s ease-in-out infinite;
+        }
+
+        .form-group {
+            margin-bottom: 30px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+            color: #ddd;
+            font-weight: 600;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 18px 24px;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-radius: 15px;
+            background: rgba(255, 255, 255, 0.08);
+            color: #fff;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            outline: none;
+        }
+
+        input:focus, select:focus {
+            border-color: #00ffff;
+            background: rgba(255, 255, 255, 0.12);
+            box-shadow: 0 0 30px rgba(0, 255, 255, 0.3);
+        }
+
+        input::placeholder {
+            color: #888;
+        }
+
+        .btn-primary {
+            width: 100%;
+            padding: 20px;
+            background: linear-gradient(90deg, #ff00ff, #00ffff, #00ff00);
+            background-size: 200% auto;
+            border: none;
+            border-radius: 15px;
+            color: #fff;
+            font-size: 1.3rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            animation: rainbow 8s linear infinite;
+            box-shadow: 0 8px 30px rgba(0, 255, 255, 0.4);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 40px rgba(0, 255, 255, 0.6);
+        }
+
+        .btn-primary:active {
+            transform: translateY(-1px);
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .feature-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 35px;
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(255, 0, 255, 0.3);
+            border-color: rgba(255, 255, 255, 0.3);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #ff00ff, #00ffff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .feature-card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+            color: #fff;
+        }
+
+        .feature-card p {
+            color: #aaa;
+            line-height: 1.6;
+        }
+
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            color: #888;
+            margin-top: 60px;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.2rem;
+            }
+
+            .tagline {
+                font-size: 1.1rem;
+            }
+
+            .main-card {
+                padding: 40px 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="background-animation">
+        <div class="orb orb1"></div>
+        <div class="orb orb2"></div>
+        <div class="orb orb3"></div>
+    </div>
+
+    <div class="container">
+        <header>
+            <div class="logo">🎓</div>
+            <h1>CHRISTIAN ACADEMY</h1>
+            <p class="tagline">Student Results Portal</p>
+            <p class="subtitle">Excellence Through Faith & Learning</p>
+        </header>
+
+        <div class="main-card">
+            <form id="resultsForm">
+                <div class="form-group">
+                    <label for="studentId">Student ID Number</label>
+                    <input type="text" id="studentId" placeholder="Enter your student ID (e.g., CA2024001)" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="term">Select Academic Term</label>
+                    <select id="term" required>
+                        <option value="">-- Select Term --</option>
+                        <option value="term1">First Term 2024/2025</option>
+                        <option value="term2">Second Term 2024/2025</option>
+                        <option value="term3">Third Term 2024/2025</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="accessCode">Access Code</label>
+                    <input type="password" id="accessCode" placeholder="Enter your 6-digit access code" required>
+                </div>
+
+                <button type="submit" class="btn-primary">Check Results</button>
+            </form>
+        </div>
+
+        <div class="features">
+            <div class="feature-card">
+                <div class="feature-icon">⚡</div>
+                <h3>Instant Access</h3>
+                <p>Get your academic results instantly with our fast and secure system</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">🔒</div>
+                <h3>Secure & Private</h3>
+                <p>Your academic information is protected with advanced encryption</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">📊</div>
+                <h3>Detailed Reports</h3>
+                <p>View comprehensive grade breakdowns and performance analytics</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">📱</div>
+                <h3>Mobile Friendly</h3>
+                <p>Access your results anytime, anywhere on any device</p>
+            </div>
+        </div>
+
+        <div class="qr-section main-card" style="margin-top: 40px; text-align: center;">
+            <h2 style="margin-bottom: 20px; color: #fff;">Share This Portal</h2>
+            <p style="color: #aaa; margin-bottom: 30px;">Generate a QR code to share this results portal</p>
+            
+            <div class="form-group">
+                <label for="websiteUrl">Enter Your Website URL</label>
+                <input type="url" id="websiteUrl" placeholder="https://yourwebsite.com" value="">
+            </div>
+            
+            <button onclick="generateQR()" class="btn-primary" style="margin-bottom: 30px;">Generate QR Code</button>
+            
+            <div id="qrCodeContainer" style="display: none;">
+                <div style="background: white; padding: 20px; border-radius: 15px; display: inline-block; margin-bottom: 20px;">
+                    <canvas id="qrCanvas"></canvas>
+                </div>
+                <div>
+                    <button onclick="downloadQR()" class="btn-primary" style="width: auto; padding: 15px 40px; font-size: 1rem;">Download QR Code</button>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>&copy; 2025 Christian Academy. All rights reserved.</p>
+            <p>For support, contact: results@christianacademy.edu</p>
+        </footer>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script>
+        let qrCode = null;
+
+        document.getElementById('resultsForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const studentId = document.getElementById('studentId').value;
+            const term = document.getElementById('term').value;
+            const accessCode = document.getElementById('accessCode').value;
+
+            if (studentId && term && accessCode) {
+                alert('🎉 Results Retrieved!\n\nThis is a demo portal. In a real application, your results would be displayed here.\n\nStudent ID: ' + studentId + '\nTerm: ' + term);
+            }
+        });
+
+        const inputs = document.querySelectorAll('input, select');
+        inputs.forEach(input => {
+            input.addEventListener('focus', function() {
+                this.parentElement.style.transform = 'scale(1.02)';
+                this.parentElement.style.transition = 'transform 0.3s ease';
+            });
+            
+            input.addEventListener('blur', function() {
+                this.parentElement.style.transform = 'scale(1)';
+            });
+        });
+
+        function generateQR() {
+            const url = document.getElementById('websiteUrl').value;
+            
+            if (!url) {
+                alert('Please enter a website URL');
+                return;
+            }
+
+            const container = document.getElementById('qrCodeContainer');
+            const canvas = document.getElementById('qrCanvas');
+            canvas.innerHTML = '';
+            
+            const size = 256;
+            
+            // Create QR code manually on canvas
+            const ctx = canvas.getContext('2d');
+            canvas.width = size;
+            canvas.height = size;
+            
+            // Use QRCode library
+            qrCode = new QRCode(document.createElement('div'), {
+                text: url,
+                width: size,
+                height: size,
+                colorDark: "#000000",
+                colorLight: "#ffffff",
+                correctLevel: QRCode.CorrectLevel.H
+            });
+            
+            // Draw to canvas
+            setTimeout(() => {
+                const qrImg = qrCode._el.querySelector('img');
+                ctx.drawImage(qrImg, 0, 0, size, size);
+                container.style.display = 'block';
+                container.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }, 100);
+        }
+
+        function downloadQR() {
+            const canvas = document.getElementById('qrCanvas');
+            const url = canvas.toDataURL('image/png');
+            const link = document.createElement('a');
+            link.download = 'christian-academy-qr-code.png';
+            link.href = url;
+            link.click();
+        }
+    </script>
+</body>
+</html>
